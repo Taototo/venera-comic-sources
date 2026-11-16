@@ -30,9 +30,9 @@
   {
     "name": "拷贝漫画",
     "key": "copy_manga",
-    "version": "1.4.4",
-    "description": "默认配置；分类筛选补充分组标题，支持手动切换线路。",
-    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/copy_manga.js?v=1.4.4"
+    "version": "1.4.5",
+    "description": "默认配置；修复详情错误响应导致的空值异常，并保留服务器错误说明。",
+    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/copy_manga.js?v=1.4.5"
   },
   {
     "name": "包子漫画",

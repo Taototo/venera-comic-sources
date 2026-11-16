@@ -4,11 +4,31 @@ class CopyManga extends ComicSource {
 
     key = "copy_manga"
 
-    version = "1.4.4"
+    version = "1.4.5"
 
     minAppVersion = "1.6.0"
 
-    url = "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/copy_manga.js?v=1.4.4"
+    url = "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/copy_manga.js?v=1.4.5"
+
+    parseApiResponse(res, label) {
+        let payload = null;
+        try {
+            payload = JSON.parse(res.body || "{}");
+        } catch (e) {
+            throw label + "返回了无法解析的数据 (HTTP " + res.status + ")";
+        }
+
+        let message = payload && (
+            payload.message ||
+            (payload.results && payload.results.detail)
+        );
+        if (res.status !== 200 || !payload || payload.code !== 200) {
+            let status = res.status !== 200 ? res.status : payload && payload.code;
+            let reason = message ? ": " + String(message).replace(/\s+/g, " ").trim() : "";
+            throw label + "请求失败 (" + status + ")" + reason;
+        }
+        return payload;
+    }
 
     async getReqID() {
         if (this.copyRegion === "0") {
@@ -562,7 +582,12 @@ class CopyManga extends ComicSource {
             if (comicData.status !== 200) {
                 throw `Invalid status code: ${comicData.status}`
             }
-            let comic_id = JSON.parse(comicData.body).results.comic.uuid
+            let comicPayload = this.parseApiResponse(comicData, "拷贝漫画详情")
+            let comic = comicPayload.results && comicPayload.results.comic
+            if (!comic || !comic.uuid) {
+                throw "拷贝漫画详情响应缺少漫画信息"
+            }
+            let comic_id = comic.uuid
             let res = await Network.post(
                 `${this.apiUrl}/api/v3/member/collect/comic`,
                 {
@@ -714,27 +739,38 @@ class CopyManga extends ComicSource {
                 getFavoriteStatus.bind(this)(id)
             ])
 
-            if (results[0].status !== 200) {
-                throw `Invalid status code: ${results[0].status}`;
+            let payload = this.parseApiResponse(results[0], "拷贝漫画详情");
+            let data = payload.results;
+            let comicData = data && data.comic;
+            if (!comicData || typeof comicData !== "object" || !comicData.name) {
+                throw "拷贝漫画详情响应缺少漫画信息";
             }
-
-            let data = JSON.parse(results[0].body).results;
-            let comicData = data.comic;
 
             let title = comicData.name;
             let cover = comicData.cover;
-            let authors = comicData.author.map(e => e.name);
+            let authorList = Array.isArray(comicData.author) ? comicData.author : [];
+            let authors = authorList.map(e => e && e.name).filter(Boolean);
             // author_path_word_dict长度限制为最大100
             if (Object.keys(this.author_path_word_dict).length > 100) {
                 this.author_path_word_dict = {};
             }
             // 储存author对应的path_word
-            comicData.author.forEach(e => (this.author_path_word_dict[e.name] = e.path_word));
-            let tags = comicData.theme.map(e => e?.name).filter(name => name !== undefined && name !== null);
+            authorList.forEach(e => {
+                if (e && e.name && e.path_word) {
+                    this.author_path_word_dict[e.name] = e.path_word;
+                }
+            });
+            let themes = Array.isArray(comicData.theme) ? comicData.theme : [];
+            let tags = themes.map(e => e && e.name).filter(Boolean);
             let updateTime = comicData.datetime_updated ? comicData.datetime_updated : "";
-            let description = comicData.brief;
-            let chapters = await getChapters(id, data.groups);
-            let status = comicData.status.display;
+            let description = comicData.brief || "";
+            let groups = data.groups && typeof data.groups === "object" ? data.groups : {};
+            let chapters = Object.keys(groups).length > 0
+                ? await getChapters(id, groups)
+                : new Map();
+            let status = comicData.status && comicData.status.display
+                ? comicData.status.display
+                : "";
 
             return {
                 title: title,
