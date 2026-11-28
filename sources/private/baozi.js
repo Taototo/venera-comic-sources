@@ -7,12 +7,12 @@ class PrivateBaozi extends ComicSource {
   // 保留历史 key，已安装的私人源可直接更新。
   key = "hj_baozi";
 
-  version = "1.2.2";
+  version = "1.2.3";
 
   minAppVersion = "1.0.0";
 
   // 更新链接
-  url = "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/baozi.js?v=1.2.2";
+  url = "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/baozi.js?v=1.2.3";
   _activeDomain = "";
 
   defaultCoverUrl = "https://static-tw.baozimh.com/cover/default_cover.png";
@@ -455,9 +455,8 @@ class PrivateBaozi extends ComicSource {
         document.querySelector("div.l-content > div > div > amp-img")
           .attributes["src"]
       );
-      let author = document
-        .querySelector("h2.comics-detail__author")
-        .text.trim();
+      let author =
+        document.querySelector(".comics-detail__author")?.text.trim() || "";
       let tags = document
         .querySelectorAll("div.tag-list > span")
         .map((e) => e.text.trim());
