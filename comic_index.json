@@ -96,5 +96,26 @@
     "version": "1.0.0",
     "description": "18+ 配置；支持首页分区、分类筛选、搜索、详情、章节和图片。",
     "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/mhds7.js?v=1.0.0"
+  },
+  {
+    "name": "非常爱漫（18+）",
+    "key": "private_veryim",
+    "version": "1.0.0",
+    "description": "18+ 配置；支持近期更新、排行、漫画分类、搜索、详情、章节和图片。",
+    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/veryim.js?v=1.0.0"
+  },
+  {
+    "name": "顶漫画",
+    "key": "private_dingmanhua",
+    "version": "1.0.0",
+    "description": "默认配置；支持更新、排行、题材与地区筛选、搜索、详情、章节和图片。",
+    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/dingmanhua.js?v=1.0.0"
+  },
+  {
+    "name": "18GAL（18+）",
+    "key": "private_gallery18",
+    "version": "1.0.0",
+    "description": "18+ 配置；支持最新、热门、分类和画廊图片分页。",
+    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/gallery18.js?v=1.0.0"
   }
 ]
