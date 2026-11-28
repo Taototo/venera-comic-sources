@@ -4,16 +4,16 @@
 
 ## 在 Venera 中添加
 
-漫画清单：
-
-```text
-https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/comic_index.json
-```
-
-无法访问 jsDelivr 时可改用 GitHub Raw：
+漫画清单（推荐）：
 
 ```text
 https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/comic_index.json
+```
+
+jsDelivr 镜像：
+
+```text
+https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/comic_index.json
 ```
 
 漫画源文件：
@@ -24,7 +24,7 @@ https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/mxs.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/manhuaren.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/jm.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/copy_manga.js
-https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/baozi.js
+https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/baozi.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/wnacg.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/myhl.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/drmh3.js

@@ -37,9 +37,9 @@
   {
     "name": "包子漫画",
     "key": "hj_baozi",
-    "version": "1.2.4",
+    "version": "1.2.5",
     "description": "默认配置；分类筛选补充地区和进度分组，支持镜像自动切换并补齐漫画元数据。",
-    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/baozi.js?v=1.2.4"
+    "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/baozi.js?v=1.2.5"
   },
   {
     "name": "绅士漫画（18+）",
