@@ -2,9 +2,9 @@
 class PrivateGallery18 extends ComicSource {
   name = "18GAL（18+）";
   key = "private_gallery18";
-  version = "1.0.0";
+  version = "1.0.1";
   minAppVersion = "1.0.0";
-  url = "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/gallery18.js?v=1.0.0";
+  url = "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/gallery18.js?v=1.0.1";
   baseUrl = "https://18gallery.com";
 
   get headers() {
@@ -145,6 +145,16 @@ class PrivateGallery18 extends ComicSource {
     load: async (category, param, options, page) =>
       this.loadList(String(param || "/latest/"), page),
     optionList: [],
+  };
+
+  search = {
+    load: async (keyword, options, page) => {
+      let path = "/s/?q=" + encodeURIComponent(String(keyword || "").trim());
+      return this.loadList(path, page);
+    },
+    optionList: [],
+    enableTagsSuggestions: false,
+    onTagSuggestionSelected: (namespace, tag) => String(namespace) + ":" + String(tag),
   };
 
   comic = {

@@ -114,8 +114,8 @@
   {
     "name": "18GAL（18+）",
     "key": "private_gallery18",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "18+ 配置；支持最新、热门、分类和画廊图片分页。",
-    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/gallery18.js?v=1.0.0"
+    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/gallery18.js?v=1.0.1"
   }
 ]
