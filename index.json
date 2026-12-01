@@ -42,6 +42,20 @@
     "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/baozi.js?v=1.2.5"
   },
   {
+    "name": "好看漫画",
+    "key": "private_haokantxt",
+    "version": "1.0.0",
+    "description": "默认配置；首页、题材/进度/排序筛选、搜索、详情、章节和图片链路均已验证。",
+    "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/haokantxt.js?v=1.0.0"
+  },
+  {
+    "name": "瓜子漫画",
+    "key": "private_guazimanhua",
+    "version": "1.0.0",
+    "description": "默认配置；首页推荐和更新、分类/地区/受众/进度筛选、搜索、详情、章节和图片均已验证。",
+    "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/guazimanhua.js?v=1.0.0"
+  },
+  {
     "name": "绅士漫画（18+）",
     "key": "hj_wnacg",
     "version": "1.0.8",
@@ -110,6 +124,13 @@
     "version": "1.0.0",
     "description": "默认配置；支持更新、排行、题材与地区筛选、搜索、详情、章节和图片。",
     "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/dingmanhua.js?v=1.0.0"
+  },
+  {
+    "name": "香香漫画（18+）",
+    "key": "private_rungesc",
+    "version": "1.0.0",
+    "description": "18+ 配置；地区、题材、进度和排序筛选，搜索、详情、章节及图片链路均已验证。",
+    "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/rungesc.js?v=1.0.0"
   },
   {
     "name": "18GAL（18+）",

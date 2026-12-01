@@ -25,6 +25,9 @@ https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/manhua
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/jm.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/ven/copy_manga.js
 https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/baozi.js
+https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/haokantxt.js
+https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/guazimanhua.js
+https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/rungesc.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/wnacg.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/myhl.js
 https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/drmh3.js
@@ -41,10 +44,10 @@ https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/ga
 
 ## 目录和分类
 
-- `comic_index.json`：17 个漫画源的清单。
+- `comic_index.json`：20 个漫画源的清单。
 - `index.json`：兼容旧版本的漫画源清单。
-- 默认组：再漫画、漫画人、拷贝漫画、包子漫画、魅影画廊、顶漫画。
-- 18+ 组：漫小肆、禁漫天堂、绅士漫画、大人漫画、开心看漫画、鸟鸟韩漫、韩漫屋、大鸟禁漫、漫画大湿、非常爱漫、18GAL。
+- 默认组：再漫画、漫画人、拷贝漫画、包子漫画、好看漫画、瓜子漫画、魅影画廊、顶漫画。
+- 18+ 组：漫小肆、禁漫天堂、绅士漫画、大人漫画、开心看漫画、鸟鸟韩漫、韩漫屋、大鸟禁漫、漫画大湿、非常爱漫、香香漫画、18GAL。
 - `sources/ven/` 和 `sources/private/`：按历史来源存放脚本，分组以清单中的显示名称为准。
 - `sources/_venera_.js`：Venera JavaScript API 类型提示文件，仅供编辑器使用。
 - `SOURCE_CHECK.md`：本次网络检测、搬运和排除结果。
