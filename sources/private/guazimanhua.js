@@ -2,9 +2,9 @@
 class PrivateGuazimanhua extends ComicSource {
   name = "瓜子漫画";
   key = "private_guazimanhua";
-  version = "1.0.0";
+  version = "1.0.1";
   minAppVersion = "1.0.0";
-  url = "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/guazimanhua.js?v=1.0.0";
+  url = "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/guazimanhua.js?v=1.0.1";
   baseUrl = "https://www.guazimanhua.com";
 
   get headers() {
@@ -60,7 +60,7 @@ class PrivateGuazimanhua extends ComicSource {
   parseComics(document, selector) {
     let comics = [];
     let seen = {};
-    for (let item of document.querySelectorAll(selector || "article.card, article.comic-card, article.mobile-comic-card, article.mobile-update-card")) {
+    for (let item of document.querySelectorAll(selector || "article.card, article.comic-card, article.mobile-comic-card, article.mobile-update-card, article.mobile-rank-card, article.fresh-card, article.revisit-card")) {
       let comic = this.parseComic(item);
       if (!comic || seen[comic.id]) continue;
       seen[comic.id] = true;
@@ -93,12 +93,59 @@ class PrivateGuazimanhua extends ComicSource {
       load: async () => {
         let res = await this.request("/");
         let document = new HtmlDocument(res.body);
-        let hot = this.parseComics(document, "#hot article.comic-card");
-        let latest = this.parseComics(document, "#latest article.mobile-comic-card");
-        document.dispose();
         let result = [];
-        if (hot.length) result.push({ title: "今日热门", comics: hot, viewMore: "category:今日热门@/category.php?sort=daily" });
-        if (latest.length) result.push({ title: "最近更新", comics: latest, viewMore: "category:最近更新@/update.php?date=all" });
+        let addSection = (title, selector, more) => {
+          let comics = this.parseComics(document, selector);
+          if (comics.length) {
+            result.push({
+              title: title,
+              comics: comics,
+              viewMore: more ? "category:" + title + "@" + more : undefined,
+            });
+          }
+        };
+        addSection("本周热门", "aside.today-panel article.pick-row", "/popular-this-week/");
+        addSection("今日热门", "#hot article.comic-card", "/category.php?sort=daily");
+        addSection("最近更新", "section.mobile-latest-card-section article.mobile-comic-card", "/update.php");
+
+        let topicSections = document.querySelectorAll("section.mobile-category-card-section");
+        let topicTitles = ["热血冒险", "恋爱古风"];
+        let topicPaths = [
+          "/category.php?tag=%E7%83%AD%E8%A1%80",
+          "/category.php?tag=%E5%8F%A4%E9%A3%8E",
+        ];
+        for (let i = 0; i < topicSections.length && i < topicTitles.length; i++) {
+          let comics = this.parseComics(topicSections[i], "article.mobile-comic-card");
+          if (comics.length) {
+            result.push({
+              title: topicTitles[i],
+              comics: comics,
+              viewMore: "category:" + topicTitles[i] + "@" + topicPaths[i],
+            });
+          }
+        }
+
+        let rankingSections = document.querySelectorAll("section.mobile-rank-card-section");
+        let rankingTitles = ["漫画排行榜", "新作榜"];
+        let rankingPaths = ["/top.php", "/new-comics/"];
+        for (let i = 0; i < rankingSections.length && i < rankingTitles.length; i++) {
+          let comics = this.parseComics(rankingSections[i], "article.mobile-comic-card");
+          if (comics.length) {
+            result.push({
+              title: rankingTitles[i],
+              comics: comics,
+              viewMore: "category:" + rankingTitles[i] + "@" + rankingPaths[i],
+            });
+          }
+        }
+
+        addSection(
+          "近期值得重读",
+          "section[data-seo-revisit-links] article.revisit-card",
+          "/popular-this-week/"
+        );
+
+        document.dispose();
         return result;
       },
     },
@@ -121,7 +168,7 @@ class PrivateGuazimanhua extends ComicSource {
   categoryComics = {
     load: async (category, param, options, page) => {
       let path = String(param || "0");
-      if (path.indexOf("/category.php") === 0 || path.indexOf("/update.php") === 0) {
+      if (path.indexOf("/") === 0) {
         return this.loadList(path, page);
       }
       let query = [];

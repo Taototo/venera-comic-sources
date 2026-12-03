@@ -51,9 +51,9 @@
   {
     "name": "瓜子漫画",
     "key": "private_guazimanhua",
-    "version": "1.0.0",
-    "description": "默认配置；首页推荐和更新、分类/地区/受众/进度筛选、搜索、详情、章节和图片均已验证。",
-    "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/guazimanhua.js?v=1.0.0"
+    "version": "1.0.1",
+    "description": "默认配置；推荐页按网页版显示热门、更新、题材、排行榜和重读栏目，支持分类筛选、搜索、详情和阅读。",
+    "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/guazimanhua.js?v=1.0.1"
   },
   {
     "name": "绅士漫画（18+）",
