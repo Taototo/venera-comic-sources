@@ -56,6 +56,13 @@
     "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/guazimanhua.js?v=1.0.1"
   },
   {
+    "name": "动漫啦",
+    "key": "private_dongmanla",
+    "version": "1.0.0",
+    "description": "默认配置；首页分区、进度/地区/题材/字母分类、搜索、详情、章节目录和整章图片均已验证。",
+    "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/dongmanla.js?v=1.0.0"
+  },
+  {
     "name": "绅士漫画（18+）",
     "key": "hj_wnacg",
     "version": "1.0.8",
