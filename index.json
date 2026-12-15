@@ -63,13 +63,6 @@
     "url": "https://raw.githubusercontent.com/Taototo/venera-comic-sources/main/sources/private/dongmanla.js?v=1.0.0"
   },
   {
-    "name": "豆包漫画",
-    "key": "private_doubaomanhua",
-    "version": "1.0.0",
-    "description": "默认配置；首页推荐、地区分类、最近更新、排行、搜索、详情和加密章节图片均已验证。",
-    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/doubaomanhua.js?v=1.0.0"
-  },
-  {
     "name": "绅士漫画（18+）",
     "key": "hj_wnacg",
     "version": "1.0.8",
@@ -103,13 +96,6 @@
     "version": "1.0.8",
     "description": "18+ 配置；修复分类分页，按分类、进度、排序分组，支持备用域名自动切换，详情补齐标题、作者、分类、状态和更新时间。",
     "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/nnhanman.js?v=1.0.8"
-  },
-  {
-    "name": "韩漫屋（18+）",
-    "key": "private_hmanwu",
-    "version": "1.1.2",
-    "description": "18+ 配置；首页推荐、最近更新、已完结支持查看更多，另有分类、搜索、详情和章节图片。",
-    "url": "https://cdn.jsdelivr.net/gh/Taototo/venera-comic-sources@main/sources/private/hmanwu.js"
   },
   {
     "name": "大鸟禁漫（18+）",
